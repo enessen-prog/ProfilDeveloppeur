@@ -1,107 +1,74 @@
-# Profil développeur Compose
+# Profil développeur Compose – Amélioration UI
+
+> Branche `08-Devoir-Amelioration-UI-Profil-developpeur`. La version du premier devoir reste disponible sur la branche `main`.
 
 ## Description
 
-Cette application Android affiche la fiche « Profil développeur » d'un étudiant en informatique, réalisée avec Jetpack Compose.
-L'écran présente le nom, le rôle, une courte description, une liste de compétences, la disponibilité et un contact.
-Deux actions sont proposées : un bouton « Contacter » et une zone cliquable « Voir le portfolio ».
-L'interface est découpée en petits composables réutilisables, et plusieurs previews affichent des profils différents.
+Cette application Android affiche le profil d'un développeur Android junior, réalisé avec Jetpack Compose et Material Design 3.
+L'écran présente un en-tête avec un avatar et un badge de disponibilité, une description, une liste horizontale de compétences, une liste de projets, une zone de contact et un bouton « Contacter ».
+Toutes les données sont locales : elles sont écrites directement en Kotlin dans `data/DeveloperProfile.kt`.
+L'application prend en charge un thème clair et un thème sombre.
 
-## Notions utilisées
+## Composants Compose utilisés
 
-- fonctions composables (`@Composable`) ;
-- paramètres ;
-- `Modifier` et chaînage de modifiers (`fillMaxWidth`, `padding`, `clickable`, `semantics`) ;
-- padding externe et padding interne ;
-- callbacks (`() -> Unit`) ;
-- `Text`, `Button`, `Surface`, `Column` ;
-- `MainActivity`, `setContent`, thème généré, `Scaffold` et `innerPadding` ;
-- previews (`@Preview`) ;
-- accessibilité de base (`semantics`, `Role.Button`, `contentDescription`).
+| Composant | Utilisation |
+|---|---|
+| `Text` | nom, rôle, titres de sections, descriptions, compétences, projets |
+| `Button` | action principale « Contacter » (`ContactButton`) |
+| `Icon` | icône de projet, icônes des champs de contact, icône du bouton, coche du badge |
+| `Image` | avatar du profil, une image PNG dans `res/drawable` (`AvatarWithBadge`) |
+| `Card` | `AboutCard`, `SkillCard`, `ProjectCard`, `ContactCard` |
+| `OutlinedTextField` (lecture seule) | email, localisation et disponibilité (`ReadOnlyInfoField`) |
+| `Surface` | en-tête du profil, badge de l'avatar, étiquette de disponibilité |
+| `Scaffold` | structure de l'écran dans `MainActivity` |
 
-## Explication
+## Layouts utilisés
 
-**1. Quels composables avez-vous créés ?**
+- `LazyColumn` : structure verticale de tout l'écran (`ProfileScreen`) ;
+- `Column` : contenu de l'en-tête et des cartes ;
+- `Row` : icône et texte côte à côte dans `ProjectCard`, icône et texte dans le bouton ;
+- `Box` : avatar avec le badge « disponible » superposé en bas à droite (`AvatarWithBadge`) ;
+- `Spacer` : espacements entre l'avatar et le nom, entre une icône et son texte, etc. ;
+- `Surface` : zone colorée de l'en-tête, cohérente avec le thème (`primaryContainer`).
 
-- `ProfileScreen` : l'écran principal ;
-- `ProfileCard` : la fiche complète du profil ;
-- `ProfileHeader` : le nom et le rôle ;
-- `SkillList` : la liste des compétences ;
-- `SkillItem` : une compétence ;
-- `AvailabilityInfo` : la disponibilité (disponible / non disponible) ;
-- `ContactInfo` : l'information de contact ;
-- `ContactButton` : le bouton « Contacter » ;
-- `PortfolioLink` : la zone cliquable personnalisée « Voir le portfolio » ;
-- trois previews : `ProfileScreenPreview`, `ProfileCardAndroidJuniorPreview` et `ProfileCardFullStackUnavailablePreview`.
+## Listes avec LazyColumn et LazyRow
 
-**2. Quel composable représente l'écran principal ?**
+- **`LazyColumn`** (`ProfileScreen`) : tout l'écran est une liste verticale. Les blocs fixes (en-tête, à propos, contact, bouton) sont ajoutés avec `item { }`, et les projets avec `items(profile.projects) { project -> ProjectCard(project) }`. Seuls les éléments visibles sont composés, et l'écran défile naturellement.
+- **`LazyRow`** (`SkillRow`) : les compétences s'affichent dans une liste horizontale qui défile, avec `items(skills) { skill -> SkillCard(skill) }`.
 
-C'est `ProfileScreen`. Il est appelé dans `MainActivity` à l'intérieur du `Scaffold`, avec `Modifier.padding(innerPadding)`. C'est lui qui fournit les données du profil à `ProfileCard`.
+Chaque élément est affiché avec un composable réutilisable qui reçoit ses données en paramètre : `SkillCard(skill)` pour les compétences et `ProjectCard(project)` pour les projets.
 
-**3. Où utilisez-vous un padding externe ?**
+## Choix de thème
 
-Le padding externe est décidé par le parent et passé au composant enfant par son paramètre `modifier` :
+Le thème est défini dans `ui/theme` :
 
-- dans `ProfileScreen`, `modifier.fillMaxWidth().padding(16.dp)` place la fiche à distance des bords de l'écran ;
-- dans `ProfileCard`, les enfants reçoivent par exemple `Modifier.padding(top = 16.dp)` (`SkillList`, `AvailabilityInfo`, `ContactButton`…) pour les espacer entre eux ;
-- dans `SkillList`, chaque `SkillItem` reçoit `Modifier.fillMaxWidth().padding(top = 6.dp)`.
+- **`Color.kt` / `Theme.kt`** : une palette personnalisée bleu (primaire), turquoise (secondaire) et orange (tertiaire), déclinée en `lightColorScheme` et `darkColorScheme`. Les couleurs dynamiques d'Android 12 sont désactivées, pour garder une identité visuelle identique sur tous les appareils. Le thème suit le réglage du système (`isSystemInDarkTheme()`).
+- **`Type.kt`** : une typographie personnalisée (`headlineMedium` en gras pour le nom, `titleLarge` pour les titres de sections, `bodyLarge`/`bodyMedium` pour les textes, `labelLarge` pour les étiquettes).
+- **`Shape.kt`** : des coins arrondis `small` (8 dp) pour les compétences et les champs, `medium` (16 dp) pour les cartes et le bouton, `large` (24 dp) pour l'en-tête.
 
-**4. Où utilisez-vous un padding interne ?**
+Les composables n'utilisent jamais de couleur en dur : ils passent toujours par `MaterialTheme.colorScheme`, `MaterialTheme.typography` et `MaterialTheme.shapes`. Le passage au thème sombre est donc automatique.
 
-Le padding interne est appliqué à l'intérieur d'un composant, pour espacer son propre contenu de ses bords :
+## Previews
 
-- dans `ProfileCard`, la `Column` à l'intérieur de la `Surface` a `Modifier.padding(20.dp)` ;
-- dans `SkillItem`, le `Text` a `Modifier.padding(horizontal = 12.dp, vertical = 6.dp)` ;
-- dans `AvailabilityInfo`, le `Text` a `Modifier.padding(12.dp)` ;
-- dans `PortfolioLink`, le dernier `.padding(12.dp)` de la chaîne agrandit la zone cliquable autour du texte.
+- `ProfileScreenLightPreview` : écran complet en thème clair ;
+- `ProfileScreenDarkPreview` : écran complet en thème sombre ;
+- `ProfileScreenUnavailablePreview` : un autre profil (full-stack, non disponible, donc sans badge) ;
+- `ProjectCardPreview` : la carte de projet seule.
 
-La différence : le padding externe sert à **placer** le composant dans l'écran, alors que le padding interne sert à **aérer son contenu**. Le composant ne choisit jamais lui-même sa marge externe : il reçoit un `modifier` du parent.
+## Captures d'écran
 
-**5. Quel composant reçoit un callback ?**
+| Thème clair | Thème sombre | Profil non disponible |
+|---|---|---|
+| ![Thème clair](screenshots/profil-clair.png) | ![Thème sombre](screenshots/profil-sombre.png) | ![Profil non disponible](screenshots/profil-non-disponible.png) |
 
-- `ContactButton` reçoit `onClick: () -> Unit` et le transmet au `Button` ;
-- `PortfolioLink` reçoit `onClick: () -> Unit` et l'utilise dans `clickable` ;
-- `ProfileCard` reçoit `onContactClick` et `onPortfolioClick` et les fait remonter jusqu'à `ProfileScreen`.
+Carte de projet réutilisable (`ProjectCard`) :
 
-Les composants signalent seulement le clic. C'est le parent (`ProfileScreen`) qui décide quoi faire ; pour l'instant, il passe des lambdas vides `{}`.
+![ProjectCard](screenshots/project-card.png)
 
-**6. Quelle information d'accessibilité avez-vous ajoutée ?**
+## Quelles notions du chapitre Compose UI avez-vous réutilisées dans cette application ?
 
-`PortfolioLink` est un `Text` rendu cliquable avec `clickable`. Sans information en plus, un lecteur d'écran ne saurait pas que c'est une action. On lui ajoute donc :
-
-```kotlin
-.semantics {
-    role = Role.Button
-    contentDescription = "Ouvrir le portfolio du développeur"
-}
-```
-
-TalkBack l'annonce alors comme un bouton, avec une description claire de l'action.
-`ContactButton` utilise directement `Button`, qui est déjà explicite : Compose lui donne automatiquement le rôle de bouton, et son texte « Contacter » sert de libellé.
-
-Exemple de chaîne de modifiers qui a du sens (dans `PortfolioLink`) :
-
-```kotlin
-modifier
-    .fillMaxWidth()
-    .clickable(onClick = onClick)
-    .semantics { ... }
-    .padding(12.dp)
-```
-
-La largeur et le clic sont appliqués avant le padding : toute la ligne est cliquable, et le texte est espacé à l'intérieur de cette zone.
-
-**7. Pourquoi vos composants peuvent-ils être considérés comme réutilisables ?**
-
-- Ils ne contiennent pas de données en dur : ils reçoivent leur contenu par des paramètres (nom, rôle, compétences, disponibilité, texte du bouton…).
-- Ils acceptent tous un paramètre `modifier: Modifier = Modifier`, ce qui laisse le parent décider de leur placement.
-- Les actions sont exposées sous forme de callbacks : le composant ne décide pas de la logique de l'application.
-- La preuve : la même `ProfileCard` affiche trois profils différents (Enes Sen sur l'écran principal, Léa Martin en Android junior disponible, Karim Benali en full-stack non disponible) sans changer son code.
-
-## Capture
-
-![Capture de l'application](screenshots/profil.png)
+J'ai réutilisé les **composants fondamentaux** (`Text`, `Button`, `Icon`, `Image`, `Card`, `OutlinedTextField` en lecture seule) et les **layouts** (`Column`, `Row`, `Box` pour superposer le badge sur l'avatar, `Spacer`, `Surface`). J'ai aussi utilisé les **listes modernes**, avec une `LazyColumn` pour l'écran et une `LazyRow` pour les compétences, dont les éléments sont des composables réutilisables (`SkillCard`, `ProjectCard`). Enfin, j'ai appliqué **Material Design 3** avec un `colorScheme`, une `typography` et des `shapes` personnalisés, en thème clair et sombre. Les bonnes pratiques du premier devoir sont conservées : paramètres, `modifier` passé par le parent et callbacks.
 
 ## Lien du dépôt
 
-https://github.com/enessen-prog/ProfilDeveloppeur
+https://github.com/enessen-prog/ProfilDeveloppeur/tree/08-Devoir-Amelioration-UI-Profil-developpeur
