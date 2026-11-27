@@ -4,18 +4,28 @@
 
 ## Description
 
-L'application Profil développeur devient un petit portfolio interactif réalisé avec Jetpack Compose.
-L'utilisateur peut maintenant :
+L'application Profil développeur devient un petit portfolio interactif réalisé avec Jetpack Compose. Elle présente le développeur (nom, rôle, présentation, compétences, projets, contact) et permet maintenant d'interagir avec ses projets.
 
-- rechercher un projet par son titre, une technologie ou un mot de sa description, et vider la recherche avec la croix du champ ;
-- ajouter ou retirer un projet de ses favoris avec l'étoile de chaque carte ;
-- afficher tous les projets ou uniquement les favoris avec le filtre « Favoris uniquement » ;
-- voir le nombre de projets affichés, qui évolue avec la recherche et les filtres ;
-- toucher une ou plusieurs compétences (Kotlin, Java, Git…) pour n'afficher que les projets qui utilisent au moins l'une d'elles, puis toucher à nouveau une compétence pour la désélectionner ;
-- voir le nombre de favoris directement sur le filtre, par exemple « Favoris uniquement (2) » ;
-- lire un message adapté quand aucun projet ne correspond, avec un bouton « Réinitialiser les filtres » ;
-- afficher ou masquer les informations de contact ;
-- ouvrir l'application de messagerie du téléphone avec le bouton « Contacter », l'adresse du développeur étant déjà remplie.
+### Fonctionnalités demandées par le devoir
+
+| Fonctionnalité | Comment l'utiliser |
+|---|---|
+| Rechercher un projet | taper dans le champ « Rechercher un projet » : la recherche porte sur le titre, les technologies et la description, sans tenir compte des majuscules |
+| Marquer un projet comme favori | toucher l'étoile d'une carte : l'étoile devient pleine et colorée, un nouvel appui retire le favori |
+| Afficher uniquement les favoris | activer le filtre « Favoris uniquement » ; le désactiver affiche de nouveau tous les projets |
+| Nombre de projets affichés | le texte « 5 projets affichés », « 1 projet affiché » ou « Aucun projet affiché » se met à jour avec la recherche et les filtres |
+| État local dans un composable | le bouton « Afficher les informations de contact » affiche ou masque l'email, la localisation et la disponibilité |
+
+### Fonctionnalités en plus
+
+| Fonctionnalité | Comment l'utiliser |
+|---|---|
+| Filtre par compétence | toucher une ou plusieurs compétences (Kotlin, Java, Git…) : seuls les projets qui utilisent au moins l'une d'elles restent affichés. Une compétence sélectionnée est colorée avec une coche, un nouvel appui la désélectionne. Ce filtre se combine avec la recherche et les favoris |
+| Effacer la recherche | toucher la croix qui apparaît dans le champ de recherche dès qu'un texte est saisi |
+| Nombre de favoris | le filtre affiche le nombre de favoris, par exemple « Favoris uniquement (2) » |
+| Message quand la liste est vide | un message explique pourquoi aucun projet n'est affiché (« Aucun projet ne correspond à « xyz » », « Aucun projet favori n'utilise Jetpack Compose »…) |
+| Réinitialiser les filtres | sous ce message, le bouton « Réinitialiser les filtres » vide la recherche, désactive le filtre favoris et désélectionne les compétences, en conservant les favoris |
+| Bouton « Contacter » | ouvre l'application de messagerie du téléphone avec l'adresse email du développeur déjà remplie comme destinataire |
 
 Les données restent locales, écrites en Kotlin dans `data/DeveloperProfile.kt`. Chaque projet possède un identifiant `id` et une liste de technologies, ce qui permet de faire le lien avec les compétences du profil.
 
@@ -108,6 +118,10 @@ Les previews utilisent directement `ProfileScreen`, sans ViewModel :
 
 ## Captures d'écran
 
-| Recherche vide, aucun favori |
-|---|
-| ![Recherche vide](screenshots/interactif-defaut.png) |
+| Recherche vide, aucun favori | Compétence et favoris sans résultat |
+|---|---|
+| ![Recherche vide](screenshots/interactif-defaut.png) | ![Aucun résultat](screenshots/interactif-sans-resultat.png) |
+
+Carte d'un projet marqué comme favori :
+
+![Carte favori](screenshots/interactif-carte-favori.png)
