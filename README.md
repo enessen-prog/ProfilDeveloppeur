@@ -78,4 +78,6 @@ Previews dans `ProfileScreen.kt` : écran par défaut (clair), recherche « Kotl
 |---|---|---|
 | ![Au lancement](screenshots/app-defaut.png) | ![Une compétence](screenshots/app-une-competence.png) | ![Deux compétences](screenshots/app-deux-competences.png) |
 
-![Carte favori](screenshots/interactif-carte-favori.png)
+| Mode sombre, recherche « Kotlin » et favoris | Carte d'un projet favori |
+|---|---|
+| ![Mode sombre](screenshots/interactif-sombre.png) | ![Carte favori](screenshots/interactif-carte-favori.png) |
