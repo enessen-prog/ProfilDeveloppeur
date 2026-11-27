@@ -23,8 +23,8 @@ L'application Profil développeur devient un petit portfolio interactif réalis�
 | Filtre par compétence | toucher une ou plusieurs compétences (Kotlin, Java, Git…) : seuls les projets qui utilisent au moins l'une d'elles restent affichés. Une compétence sélectionnée est colorée avec une coche, un nouvel appui la désélectionne. Ce filtre se combine avec la recherche et les favoris |
 | Effacer la recherche | toucher la croix qui apparaît dans le champ de recherche dès qu'un texte est saisi |
 | Nombre de favoris | le filtre affiche le nombre de favoris, par exemple « Favoris uniquement (2) » |
+| Réinitialiser | dès qu'un filtre est actif (compétence cochée, recherche saisie ou favoris uniquement), un bouton « Réinitialiser » apparaît à côté du titre « Projets ». Il remet l'affichage d'origine en un seul appui : recherche vidée, filtre favoris désactivé, compétences désélectionnées. Les favoris sont conservés |
 | Message quand la liste est vide | un message explique pourquoi aucun projet n'est affiché (« Aucun projet ne correspond à « xyz » », « Aucun projet favori n'utilise Jetpack Compose »…) |
-| Réinitialiser les filtres | sous ce message, le bouton « Réinitialiser les filtres » vide la recherche, désactive le filtre favoris et désélectionne les compétences, en conservant les favoris |
 | Bouton « Contacter » | ouvre l'application de messagerie du téléphone avec l'adresse email du développeur déjà remplie comme destinataire |
 
 Les données restent locales, écrites en Kotlin dans `data/DeveloperProfile.kt`. Chaque projet possède un identifiant `id` et une liste de technologies, ce qui permet de faire le lien avec les compétences du profil.
@@ -102,7 +102,8 @@ ProfileScreen     --événement (callback)-->  ProfileViewModel  --met à jour l
 | `SkillRow`, `SkillChip` | `ui/components/SkillComponents.kt` | la liste horizontale des compétences, qui servent aussi de filtre par technologie |
 | `ProjectSearchBar` | `ui/components/ProjectComponents.kt` | le champ de recherche avec sa croix pour l'effacer |
 | `ProjectFilterRow` | `ui/components/ProjectComponents.kt` | le nombre de projets affichés et le filtre « Favoris uniquement » avec le nombre de favoris |
-| `EmptyProjectsMessage` | `ui/components/ProjectComponents.kt` | le message affiché quand la liste est vide et le bouton « Réinitialiser les filtres » |
+| `ProjectsHeader` | `ui/components/ProjectComponents.kt` | le titre « Projets » avec le bouton « Réinitialiser », affiché seulement quand un filtre est actif |
+| `EmptyProjectsMessage` | `ui/components/ProjectComponents.kt` | le message affiché quand la liste est vide |
 | `ProjectCard`, `FavoriteButton` | `ui/components/ProjectComponents.kt` | la carte d'un projet et son étoile favori |
 | `ContactSection`, `ContactButton` | `ui/components/ContactComponents.kt` | la zone de contact avec son état local afficher / masquer, et le bouton « Contacter » |
 | `MainActivity` | `MainActivity.kt` | elle applique le thème et affiche `ProfileContainer` |
@@ -113,7 +114,7 @@ Les previews utilisent directement `ProfileScreen`, sans ViewModel :
 
 - `ProfileScreenDefaultPreview` : recherche vide, tous les projets affichés, aucun favori (thème clair) ;
 - `ProfileScreenFilteredPreview` : recherche « Kotlin », filtre favoris activé, plusieurs projets favoris (thème sombre) ;
-- `ProfileScreenNoResultPreview` : compétence « Jetpack Compose » sélectionnée et filtre favoris activé, sans aucun résultat, pour montrer le message et le bouton de réinitialisation ;
+- `ProfileScreenNoResultPreview` : compétence « Jetpack Compose » sélectionnée et filtre favoris activé, sans aucun résultat, pour montrer le message de liste vide et le bouton « Réinitialiser » ;
 - `ProjectCardPreview` : une carte de projet marquée comme favorite.
 
 ## Captures d'écran

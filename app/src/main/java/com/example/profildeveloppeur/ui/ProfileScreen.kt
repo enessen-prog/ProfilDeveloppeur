@@ -26,6 +26,7 @@ import com.example.profildeveloppeur.ui.components.ProfileHeader
 import com.example.profildeveloppeur.ui.components.ProjectCard
 import com.example.profildeveloppeur.ui.components.ProjectFilterRow
 import com.example.profildeveloppeur.ui.components.ProjectSearchBar
+import com.example.profildeveloppeur.ui.components.ProjectsHeader
 import com.example.profildeveloppeur.ui.components.SectionTitle
 import com.example.profildeveloppeur.ui.components.SkillRow
 import com.example.profildeveloppeur.ui.theme.ProfilDeveloppeurTheme
@@ -83,7 +84,13 @@ fun ProfileScreen(
             )
         }
         item {
-            SectionTitle(text = "Projets")
+            ProjectsHeader(
+                showResetButton = searchQuery.isNotBlank() ||
+                    showOnlyFavorites ||
+                    selectedTechnologies.isNotEmpty(),
+                onResetFilters = onResetFilters,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
         item {
             ProjectSearchBar(
@@ -107,7 +114,6 @@ fun ProfileScreen(
                     searchQuery = searchQuery,
                     showOnlyFavorites = showOnlyFavorites,
                     selectedTechnologies = selectedTechnologies,
-                    onResetFilters = onResetFilters,
                     modifier = Modifier.fillMaxWidth()
                 )
             }

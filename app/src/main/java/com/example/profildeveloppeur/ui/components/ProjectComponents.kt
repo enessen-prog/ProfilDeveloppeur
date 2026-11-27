@@ -26,6 +26,37 @@ import com.example.profildeveloppeur.R
 import com.example.profildeveloppeur.data.Project
 
 @Composable
+fun ProjectsHeader(
+    showResetButton: Boolean,
+    onResetFilters: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        SectionTitle(
+            text = "Projets",
+            modifier = Modifier.weight(1f)
+        )
+        if (showResetButton) {
+            TextButton(
+                onClick = onResetFilters,
+                modifier = Modifier.padding(top = 8.dp)
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_close),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(text = "Réinitialiser")
+            }
+        }
+    }
+}
+
+@Composable
 fun ProjectSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
@@ -107,23 +138,15 @@ fun EmptyProjectsMessage(
     searchQuery: String,
     showOnlyFavorites: Boolean,
     selectedTechnologies: Set<String>,
-    onResetFilters: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier.padding(vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = emptyProjectsLabel(searchQuery, showOnlyFavorites, selectedTechnologies),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
-        TextButton(onClick = onResetFilters) {
-            Text(text = "Réinitialiser les filtres")
-        }
-    }
+    Text(
+        text = emptyProjectsLabel(searchQuery, showOnlyFavorites, selectedTechnologies),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = modifier.padding(vertical = 8.dp)
+    )
 }
 
 private fun emptyProjectsLabel(
